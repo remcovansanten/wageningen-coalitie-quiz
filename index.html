@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samen aan de Slag - Coalitieakkoord Quiz Wageningen</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="logo-container">
+                <img src="wageningen-logo.svg" alt="Gemeente Wageningen" class="logo">
+            </div>
+            <h1>Samen aan de Slag</h1>
+            <p class="subtitle">Test je kennis van het Coalitieakkoord 2022-2026</p>
+
+            <div class="difficulty-selector">
+                <h2>Kies je niveau</h2>
+                <div class="difficulty-cards">
+                    <button class="difficulty-card" data-level="1">
+                        <span class="level-icon">🌱</span>
+                        <span class="level-name">Starter</span>
+                        <span class="level-desc">Makkelijke vragen over de basis</span>
+                    </button>
+                    <button class="difficulty-card" data-level="2">
+                        <span class="level-icon">🌿</span>
+                        <span class="level-name">Gevorderd</span>
+                        <span class="level-desc">Vragen over specifieke doelen</span>
+                    </button>
+                    <button class="difficulty-card" data-level="3">
+                        <span class="level-icon">🌳</span>
+                        <span class="level-name">Expert</span>
+                        <span class="level-desc">Cijfers, details en diepgang</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="theme-selector">
+                <h2>Of kies een thema</h2>
+                <div class="theme-buttons">
+                    <button class="theme-btn" data-theme="all">Alle thema's</button>
+                    <button class="theme-btn" data-theme="diversiteit">Diversiteit & Inclusie</button>
+                    <button class="theme-btn" data-theme="armoede">Armoede & Kansen</button>
+                    <button class="theme-btn" data-theme="wonen">Wonen & Bouwen</button>
+                    <button class="theme-btn" data-theme="economie">Economie</button>
+                    <button class="theme-btn" data-theme="cultuur">Cultuur & Sport</button>
+                    <button class="theme-btn" data-theme="klimaat">Klimaat & Energie</button>
+                    <button class="theme-btn" data-theme="mobiliteit">Mobiliteit</button>
+                    <button class="theme-btn" data-theme="binnenstad">Binnenstad</button>
+                    <button class="theme-btn" data-theme="democratie">Democratie</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <span class="progress-text" id="progress-text">1/10</span>
+                </div>
+                <div class="score-display">
+                    <span class="score-label">Score:</span>
+                    <span class="score-value" id="current-score">0</span>
+                </div>
+                <button class="quit-btn" id="quit-btn">✕</button>
+            </div>
+
+            <div class="flashcard-container">
+                <div class="flashcard" id="flashcard">
+                    <div class="card-front">
+                        <div class="theme-badge" id="theme-badge">Thema</div>
+                        <div class="difficulty-badge" id="difficulty-badge">Niveau 1</div>
+                        <p class="question" id="question-text">Vraag komt hier</p>
+                        <p class="original-text" id="original-tooltip">
+                            <span class="tooltip-icon">ℹ️</span>
+                            <span class="tooltip-label">Originele tekst</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="answers-container" id="answers-container">
+                    <!-- Answers will be inserted here -->
+                </div>
+            </div>
+
+            <div class="feedback-overlay" id="feedback-overlay">
+                <div class="feedback-content">
+                    <div class="feedback-icon" id="feedback-icon">✓</div>
+                    <p class="feedback-text" id="feedback-text">Goed zo!</p>
+                    <p class="feedback-explanation" id="feedback-explanation"></p>
+                    <button class="next-btn" id="next-btn">Volgende vraag</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <div class="results-content">
+                <h2>Quiz Voltooid!</h2>
+                <div class="results-score">
+                    <div class="score-circle">
+                        <span class="final-score" id="final-score">8</span>
+                        <span class="score-divider">/</span>
+                        <span class="total-questions" id="total-questions">10</span>
+                    </div>
+                </div>
+                <p class="results-message" id="results-message">Goed gedaan!</p>
+
+                <div class="results-breakdown" id="results-breakdown">
+                    <!-- Theme breakdown will be inserted here -->
+                </div>
+
+                <div class="results-actions">
+                    <button class="action-btn primary" id="play-again-btn">Opnieuw spelen</button>
+                    <button class="action-btn secondary" id="harder-btn">Moeilijker niveau</button>
+                    <button class="action-btn tertiary" id="share-btn">Deel je score</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
